@@ -70,7 +70,7 @@
     "babel-plugin-module-resolver": "5.0.2",
     "babel-plugin-styled-components": "2.1.4",
     "classnames": "2.5.1",
-    "commander": "14.0.2",
+    "commander": "15.1.0",
     "core-js": "3.47.0",
     "coveralls": "3.1.1",
     "envalid": "8.1.1",
