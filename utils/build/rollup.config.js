@@ -25,7 +25,6 @@ const babelOptions = require(path.resolve('../../babel.config.js'));
 const externalPackages = [
   'react',
   'react-dom',
-  'prop-types',
   'react-uid',
   ...Object.keys(pkg.dependencies || {})
 ];

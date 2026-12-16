@@ -6,7 +6,6 @@
  */
 
 import React, { createRef, forwardRef } from 'react';
-import { StoryFn } from '@storybook/react';
 import classNames from 'classnames';
 import {
   ISplitterContainerProps,
@@ -140,7 +139,7 @@ interface IArgs extends ISplitterContainerProps<HTMLDivElement> {
   as: 'hook' | 'container';
 }
 
-export const SplitterStory: StoryFn<IArgs> = ({ as, ...props }) => {
+export const SplitterStory: React.FunctionComponent<IArgs> = ({ as, ...props }) => {
   const separatorRef = createRef<HTMLDivElement>();
 
   switch (as) {

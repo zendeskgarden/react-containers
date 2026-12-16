@@ -43,6 +43,19 @@ jobs:
       - run: '[ $COVERALLS_REPO_TOKEN ] && npm exec -- coveralls < .cache/coverage/lcov.info || true'
       - *persist_to_workspace
 
+  # Packages declare support for React 16.8 through 19. Development and the
+  # `test` job run on the latest React; this job re-runs the tests and checks the
+  # shipped type declarations against React 18.
+  test-react-18:
+    <<: *executor
+    steps:
+      - *attach_workspace
+      - run:
+          name: Install React 18
+          command: npm install --no-save --ignore-scripts react@18.3.1 react-dom@18.3.1 @types/react@18.3.27 @types/react-dom@18.3.7
+      - run: npm run test:ci
+      - run: npm exec -- lerna exec --concurrency=2 -- tsc --noEmit -p tsconfig.build.json
+
   deploy:
     <<: *executor
     environment:
@@ -66,6 +79,9 @@ workflows:
       - test:
           requires:
             - build
+      - test-react-18:
+          requires:
+            - build
       - deploy:
           requires:
             - test
@@ -73,6 +89,7 @@ workflows:
       - publish:
           requires:
             - test
+            - test-react-18
           context: maintainer
           filters:
             branches:

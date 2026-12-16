@@ -6,13 +6,12 @@
  */
 
 import React, { useRef } from 'react';
-import { StoryFn } from '@storybook/react';
 import classNames from 'classnames';
 import { IUseMenuProps, useMenu } from '@zendeskgarden/container-menu';
 
 type UseMenuProps = IUseMenuProps<HTMLButtonElement, HTMLUListElement>;
 
-export const NestedStory: StoryFn<UseMenuProps> = ({ rtl, onChange, items }) => {
+export const NestedStory: React.FunctionComponent<UseMenuProps> = ({ rtl, onChange, items }) => {
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
 

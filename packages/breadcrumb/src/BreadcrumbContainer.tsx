@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useBreadcrumb } from './useBreadcrumb';
 import { IBreadcrumbContainerProps } from './types';
 
@@ -14,8 +13,3 @@ export const BreadcrumbContainer: React.FC<IBreadcrumbContainerProps> = ({
   children,
   render = children
 }) => <>{render!(useBreadcrumb())}</>;
-
-BreadcrumbContainer.propTypes = {
-  render: PropTypes.func,
-  children: PropTypes.func
-};

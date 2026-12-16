@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import { StoryFn } from '@storybook/react';
 import {
   AccordionContainer,
   IAccordionContainerProps,
@@ -84,7 +83,7 @@ interface IArgs extends IAccordionContainerProps<ISectionValue> {
   as: 'hook' | 'container';
 }
 
-export const AccordionStory: StoryFn<IArgs> = ({ as, ...props }: IArgs) => {
+export const AccordionStory: React.FunctionComponent<IArgs> = ({ as, ...props }: IArgs) => {
   switch (as) {
     case 'container':
       return <Container {...props} />;

@@ -7,6 +7,7 @@
 
 import {
   ChangeEvent,
+  RefObject,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -78,8 +79,8 @@ export const useCombobox = <
   const [downshiftInputValue, setDownshiftInputValue] = useState(inputValue);
   const [matchValue, setMatchValue] = useState('');
   const useInputValueRef = useRef(true);
-  const matchTimeoutRef = useRef<number>();
-  const previousStateRef = useRef<IPreviousState>();
+  const matchTimeoutRef = useRef<number | undefined>(undefined);
+  const previousStateRef = useRef<IPreviousState | undefined>(undefined);
   const prefix = useId(idPrefix);
   const idRef = useRef({
     label: `${prefix}--label`,
@@ -651,7 +652,7 @@ export const useCombobox = <
       const inputProps = {
         'data-garden-container-id': 'containers.combobox.input',
         'data-garden-container-version': PACKAGE_VERSION,
-        ref: inputRef,
+        ref: inputRef as RefObject<HTMLInputElement>,
         role: role === null ? undefined : role,
         onChange: _onChange,
         onClick,

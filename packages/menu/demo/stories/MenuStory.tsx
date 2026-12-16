@@ -6,7 +6,6 @@
  */
 
 import React, { useEffect, useRef } from 'react';
-import { StoryFn } from '@storybook/react';
 import classNames from 'classnames';
 import {
   IMenuContainerProps,
@@ -186,7 +185,7 @@ interface IArgs extends MenuContainerProps {
   as: 'hook' | 'container';
 }
 
-export const MenuStory: StoryFn<IArgs> = ({ as, ...props }) => {
+export const MenuStory: React.FunctionComponent<IArgs> = ({ as, ...props }) => {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
 

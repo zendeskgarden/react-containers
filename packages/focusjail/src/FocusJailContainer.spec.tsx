@@ -18,7 +18,7 @@ interface IBasicExampleProps extends Omit<IUseFocusJailProps, 'containerRef'> {
 describe('FocusJailContainer', () => {
   const user = userEvent.setup();
   let focusSpy: jest.Mock;
-  let containerReference: React.RefObject<HTMLElement> | null;
+  let containerReference: React.RefObject<HTMLElement | null> | null;
 
   const BasicExample = ({
     focusOnMount,

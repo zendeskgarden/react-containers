@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useField } from './useField';
 import { IFieldContainerProps } from './types';
 
@@ -16,12 +15,4 @@ export const FieldContainer: React.FC<IFieldContainerProps> = ({
   ...options
 }) => {
   return <>{render!(useField(options))}</>;
-};
-
-FieldContainer.propTypes = {
-  children: PropTypes.func,
-  render: PropTypes.func,
-  idPrefix: PropTypes.string,
-  hasHint: PropTypes.bool,
-  hasMessage: PropTypes.bool
 };
