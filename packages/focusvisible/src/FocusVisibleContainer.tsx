@@ -6,7 +6,6 @@
  */
 
 import React, { useRef } from 'react';
-import PropTypes from 'prop-types';
 
 import { useFocusVisible, IUseFocusVisibleProps } from './useFocusVisible';
 
@@ -22,22 +21,11 @@ export const FocusVisibleContainer: React.FunctionComponent<IFocusVisibleContain
   render = children,
   ...options
 }) => {
-  const scopeRef = useRef(null);
+  const scopeRef = useRef<HTMLDivElement>(null);
 
   useFocusVisible({ scope: scopeRef, ...options });
 
-  return <>{render!({ ref: scopeRef }) as React.ReactElement}</>;
-};
-
-FocusVisibleContainer.defaultProps = {
-  className: 'garden-focus-visible',
-  dataAttribute: 'data-garden-focus-visible'
-};
-
-FocusVisibleContainer.propTypes = {
-  children: PropTypes.func,
-  render: PropTypes.func,
-  relativeDocument: PropTypes.object,
-  className: PropTypes.string,
-  dataAttribute: PropTypes.string
+  /* The ref is handed to a `ref` prop, so keep the `RefObject<HTMLDivElement>` shape
+     that both React 18 and React 19 typings accept there. */
+  return <>{render!({ ref: scopeRef as React.RefObject<HTMLDivElement> }) as React.ReactElement}</>;
 };

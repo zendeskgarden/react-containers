@@ -9,11 +9,11 @@ import { HTMLProps, ReactNode, RefObject } from 'react';
 
 export interface IUseSliderProps<T = Element, M = HTMLElement> {
   /** Provides ref access to the underlying track element */
-  trackRef: RefObject<T>;
+  trackRef: RefObject<T | null>;
   /** Provides ref access to the underlying minimum thumb element */
-  minThumbRef: RefObject<M>;
+  minThumbRef: RefObject<M | null>;
   /** Provides ref access to the underlying maximum thumb element */
-  maxThumbRef: RefObject<M>;
+  maxThumbRef: RefObject<M | null>;
   /** Determines the starting minimum value for an uncontrolled slider */
   defaultMinValue?: number;
   /** Determines the starting maximum value for an uncontrolled slider */

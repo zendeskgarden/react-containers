@@ -20,7 +20,7 @@ export interface IUseTooltipProps<T = HTMLElement> {
   /** Displays the tooltip on initial render */
   isVisible?: boolean;
   /** Provides ref access to the underlying trigger element */
-  triggerRef: RefObject<T>;
+  triggerRef: RefObject<T | null>;
 }
 
 export interface IUseTooltipReturnValue {

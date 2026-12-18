@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import { StoryFn } from '@storybook/react';
 import classNames from 'classnames';
 import {
   ISelectionContainerProps,
@@ -121,7 +120,7 @@ interface IArgs extends ISelectionContainerProps<string> {
   as: 'hook' | 'container';
 }
 
-export const SelectionStory: StoryFn<IArgs> = ({ as, ...props }: IArgs) => {
+export const SelectionStory: React.FunctionComponent<IArgs> = ({ as, ...props }: IArgs) => {
   switch (as) {
     case 'container':
       return <Container {...props} />;

@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import { useSchedule, IUseScheduleProps, IUseScheduleReturnValue } from './useSchedule';
 
@@ -23,18 +22,4 @@ export const ScheduleContainer: React.FunctionComponent<IScheduleContainerProps>
   ...props
 }) => {
   return <>{render!(useSchedule(props)) as React.ReactElement}</>;
-};
-
-ScheduleContainer.defaultProps = {
-  duration: 1250,
-  delayMS: 750,
-  loop: true
-};
-
-ScheduleContainer.propTypes = {
-  children: PropTypes.func,
-  render: PropTypes.func,
-  duration: PropTypes.number,
-  loop: PropTypes.bool,
-  delayMS: PropTypes.number
 };

@@ -6,12 +6,11 @@
  */
 
 import React, { useRef } from 'react';
-import { StoryFn } from '@storybook/react';
 import classNames from 'classnames';
 import { useTooltip } from '@zendeskgarden/container-tooltip';
 import { MenuItem, useMenu } from '@zendeskgarden/container-menu';
 
-export const MenuStory: StoryFn = () => {
+export const MenuStory: React.FunctionComponent = () => {
   const items: MenuItem[] = [];
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);

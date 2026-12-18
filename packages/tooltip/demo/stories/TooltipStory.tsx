@@ -6,7 +6,6 @@
  */
 
 import React, { createRef } from 'react';
-import { StoryFn } from '@storybook/react';
 import classNames from 'classnames';
 import {
   ITooltipContainerProps,
@@ -63,7 +62,7 @@ interface IArgs extends ITooltipContainerProps {
   as: 'hook' | 'container';
 }
 
-export const TooltipStory: StoryFn<IArgs> = ({ as, ...props }) => {
+export const TooltipStory: React.FunctionComponent<IArgs> = ({ as, ...props }) => {
   const triggerRef = createRef<HTMLButtonElement>();
 
   switch (as) {

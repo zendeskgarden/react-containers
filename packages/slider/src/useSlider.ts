@@ -10,6 +10,8 @@ import debounce from 'lodash.debounce';
 import { composeEventHandlers, KEYS } from '@zendeskgarden/container-utilities';
 import { IUseSliderProps, IUseSliderReturnValue } from './types';
 
+/* Slider defaults informed by <input type="range">.
+   See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range#specifying_the_minimum_and_maximum */
 export const SLIDER_MIN = 0;
 export const SLIDER_MAX = 100;
 export const SLIDER_STEP = 1;

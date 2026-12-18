@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useScrollRegion, IUseScrollRegionProps } from './useScrollRegion';
 
 export interface IScrollRegionContainerProps<
@@ -24,11 +23,4 @@ export const ScrollRegionContainer: React.FunctionComponent<IScrollRegionContain
   ...props
 }) => {
   return <>{render!(useScrollRegion(props)) as React.ReactElement}</>;
-};
-
-ScrollRegionContainer.propTypes = {
-  children: PropTypes.func,
-  render: PropTypes.func,
-  containerRef: PropTypes.any.isRequired,
-  dependency: PropTypes.any
 };
