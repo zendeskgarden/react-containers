@@ -6,7 +6,6 @@
  */
 
 import React, { forwardRef, HTMLAttributes } from 'react';
-import { StoryFn } from '@storybook/react';
 import {
   IScrollRegionContainerProps,
   IUseScrollRegionProps,
@@ -71,7 +70,7 @@ interface IArgs extends IScrollRegionContainerProps<HTMLDivElement> {
   width: number;
 }
 
-export const ScrollRegionStory: StoryFn<IArgs> = ({ as, ...props }) => {
+export const ScrollRegionStory: React.FunctionComponent<IArgs> = ({ as, ...props }) => {
   switch (as) {
     case 'container':
       return <Container {...props} />;

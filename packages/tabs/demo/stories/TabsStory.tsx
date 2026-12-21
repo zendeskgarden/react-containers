@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import { StoryFn } from '@storybook/react';
 import {
   ITabsContainerProps,
   IUseTabsProps,
@@ -122,7 +121,7 @@ interface IArgs extends ITabsContainerProps<string> {
   as: 'hook' | 'container';
 }
 
-export const TabsStory: StoryFn<IArgs> = ({ as, ...props }: IArgs) => {
+export const TabsStory: React.FunctionComponent<IArgs> = ({ as, ...props }: IArgs) => {
   switch (as) {
     case 'container':
       return <Container {...props} />;

@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useMenu } from './useMenu';
 import { IMenuContainerProps } from './types';
 
@@ -14,26 +13,4 @@ export const MenuContainer: React.FC<IMenuContainerProps<any, any>> = props => {
   const { children, render = children, ...options } = props;
 
   return <>{render!(useMenu(options))}</>;
-};
-
-MenuContainer.propTypes = {
-  children: PropTypes.func,
-  render: PropTypes.func,
-  items: PropTypes.arrayOf(PropTypes.any).isRequired,
-  triggerRef: PropTypes.any.isRequired,
-  menuRef: PropTypes.any.isRequired,
-  idPrefix: PropTypes.string,
-  document: PropTypes.any,
-  window: PropTypes.any,
-  onChange: PropTypes.func,
-  isExpanded: PropTypes.bool,
-  defaultExpanded: PropTypes.bool,
-  selectedItems: PropTypes.arrayOf(PropTypes.any),
-  focusedValue: PropTypes.oneOfType([PropTypes.string]),
-  defaultFocusedValue: PropTypes.oneOfType([PropTypes.string]),
-  restoreFocus: PropTypes.bool
-};
-
-MenuContainer.defaultProps = {
-  restoreFocus: true
 };

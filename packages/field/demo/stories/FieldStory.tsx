@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import { StoryFn } from '@storybook/react';
 import {
   FieldContainer,
   IFieldContainerProps,
@@ -53,7 +52,7 @@ interface IArgs extends IFieldContainerProps {
   as: 'hook' | 'container';
 }
 
-export const FieldStory: StoryFn<IArgs> = ({ as, ...props }) => {
+export const FieldStory: React.FunctionComponent<IArgs> = ({ as, ...props }) => {
   switch (as) {
     case 'container':
       return <Container {...props} />;

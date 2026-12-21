@@ -6,11 +6,10 @@
  */
 
 import React, { useRef } from 'react';
-import { StoryFn } from '@storybook/react';
 import classNames from 'classnames';
 import { useTooltip } from '@zendeskgarden/container-tooltip';
 
-export const FocusStory: StoryFn = () => {
+export const FocusStory: React.FunctionComponent = () => {
   const triggerRef = useRef<HTMLDivElement>(null);
   const { getTooltipProps, getTriggerProps, isVisible, openTooltip, closeTooltip } = useTooltip({
     triggerRef

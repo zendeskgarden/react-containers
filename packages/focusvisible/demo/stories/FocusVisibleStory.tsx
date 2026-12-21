@@ -6,7 +6,6 @@
  */
 
 import React, { forwardRef } from 'react';
-import { StoryFn } from '@storybook/react';
 import { createGlobalStyle } from 'styled-components';
 import { DEFAULT_THEME, getColor } from '@zendeskgarden/react-theming';
 import {
@@ -81,7 +80,7 @@ interface IArgs extends IUseFocusVisibleProps<HTMLDivElement> {
   as: 'hook' | 'container';
 }
 
-export const FocusVisibleStory: StoryFn<IArgs> = ({ as, ...props }) => {
+export const FocusVisibleStory: React.FunctionComponent<IArgs> = ({ as, ...props }) => {
   switch (as) {
     case 'container':
       return <Container />;

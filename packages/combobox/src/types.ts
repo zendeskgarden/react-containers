@@ -25,11 +25,11 @@ export interface IUseComboboxProps<T = HTMLElement, L = HTMLElement> {
   /** Prefixes IDs for the combobox */
   idPrefix?: string;
   /** Provides ref access to the underlying trigger element */
-  triggerRef: RefObject<T>;
+  triggerRef: RefObject<T | null>;
   /** Provides ref access to the underlying input element */
-  inputRef: RefObject<HTMLInputElement>;
+  inputRef: RefObject<HTMLInputElement | null>;
   /** Provides ref access to the underlying listbox element */
-  listboxRef: RefObject<L>;
+  listboxRef: RefObject<L | null>;
   /** Indicates that the combobox provides autocompletion  */
   isAutocomplete?: boolean;
   /** Determines whether multiple option values can be selected */

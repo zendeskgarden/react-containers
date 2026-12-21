@@ -11,7 +11,7 @@ export interface IUseModalProps<T = Element> {
   /** Handles close actions */
   onClose?: (event: KeyboardEvent | MouseEvent) => void;
   /** Provides ref access to the underlying dialog element */
-  modalRef: RefObject<T>;
+  modalRef: RefObject<T | null>;
   /** Prefixes IDs for modal elements */
   idPrefix?: string;
   /** Directs keyboard focus to the modal on mount */

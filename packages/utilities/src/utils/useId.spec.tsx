@@ -6,8 +6,12 @@
  */
 
 import React from 'react';
-import { renderHook } from '@testing-library/react-hooks/server';
+import { renderToString } from 'react-dom/server';
+import { hydrateRoot } from 'react-dom/client';
+import { act, renderHook } from '@testing-library/react';
 import { useId } from './useId';
+
+const IdComponent = ({ id }: { id?: string }) => <div data-id={useId(id)} />;
 
 describe('useId()', () => {
   const consoleError = console.error;
@@ -18,22 +22,31 @@ describe('useId()', () => {
   });
 
   it('generates SSR ID', () => {
-    const { result } = renderHook(() => useId());
-    const expected = Object.hasOwn(React, 'useId') ? ':R0:' : 'id:';
+    const html = renderToString(<IdComponent />);
+    /* React's `useId` output differs by version; only the fallback has the `id:` prefix */
+    const expected = Object.hasOwn(React, 'useId')
+      ? /data-id="(?!id:)[^"]+"/u
+      : /data-id="id:\d+"/u;
 
-    expect(result.current).toContain(expected);
+    expect(html).toMatch(expected);
   });
 
   it('generates CSR ID', () => {
-    const { result, hydrate } = renderHook(() => useId());
+    const container = document.createElement('div');
 
-    hydrate();
+    container.innerHTML = renderToString(<IdComponent />);
 
-    if (Object.hasOwn(React, 'useId')) {
-      expect(result.current).toBe(':R0:');
-    } else {
-      expect(result.current).toBeGreaterThanOrEqual(0);
-    }
+    const serverId = container.firstElementChild?.getAttribute('data-id');
+    let root: ReturnType<typeof hydrateRoot> | undefined;
+
+    act(() => {
+      root = hydrateRoot(container, <IdComponent />);
+    });
+
+    expect(serverId).toBeTruthy();
+    expect(container.firstElementChild).toHaveAttribute('data-id', serverId);
+
+    act(() => root?.unmount());
   });
 
   it('accepts an ID', () => {

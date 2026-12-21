@@ -37,7 +37,7 @@ export interface IUseSplitterProps<T = HTMLElement> {
    */
   onChange?: (valueNow: number) => void;
   /** Provides ref access to the underlying separator element */
-  separatorRef: RefObject<T>;
+  separatorRef: RefObject<T | null>;
 }
 
 export interface IUseSplitterReturnValue {

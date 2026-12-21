@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import { StoryFn } from '@storybook/react';
 import {
   IScheduleContainerProps,
   IUseScheduleProps,
@@ -48,7 +47,7 @@ interface IArgs extends IScheduleContainerProps {
   as: 'hook' | 'container';
 }
 
-export const ScheduleStory: StoryFn<IArgs> = ({ as, ...props }) => {
+export const ScheduleStory: React.FunctionComponent<IArgs> = ({ as, ...props }) => {
   switch (as) {
     case 'container':
       return <Container {...props} />;

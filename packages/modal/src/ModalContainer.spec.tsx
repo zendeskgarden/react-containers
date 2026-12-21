@@ -16,7 +16,7 @@ describe('FocusJailContainer', () => {
 
   let onCloseSpy: jest.Mock;
   const MODAL_ID = 'TEST_ID';
-  const modalRef: React.RefObject<HTMLDivElement> = createRef();
+  const modalRef = createRef<HTMLDivElement>();
 
   const BasicExample = ({
     onClose,

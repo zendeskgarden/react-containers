@@ -6,7 +6,6 @@
  */
 
 import React, { createRef, forwardRef } from 'react';
-import { StoryFn } from '@storybook/react';
 import {
   ISliderContainerProps,
   IUseSliderProps,
@@ -181,7 +180,7 @@ interface IArgs extends ISliderContainerProps<HTMLDivElement, HTMLDivElement> {
   as: 'hook' | 'container';
 }
 
-export const SliderStory: StoryFn<IArgs> = ({ as, ...args }) => {
+export const SliderStory: React.FunctionComponent<IArgs> = ({ as, ...args }) => {
   const trackRef = createRef<HTMLDivElement>();
   const minThumbRef = createRef<HTMLDivElement>();
   const maxThumbRef = createRef<HTMLDivElement>();

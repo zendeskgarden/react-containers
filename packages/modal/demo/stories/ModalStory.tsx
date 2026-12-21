@@ -6,7 +6,6 @@
  */
 
 import React, { forwardRef, HTMLAttributes } from 'react';
-import { StoryFn } from '@storybook/react';
 import {
   IModalContainerProps,
   IUseModalProps,
@@ -104,7 +103,7 @@ interface IArgs extends IModalContainerProps<HTMLDivElement> {
   onOpen: HTMLAttributes<HTMLButtonElement>['onClick'];
 }
 
-export const ModalStory: StoryFn<IArgs> = ({ as, ...props }) => {
+export const ModalStory: React.FunctionComponent<IArgs> = ({ as, ...props }) => {
   switch (as) {
     case 'container':
       return <Container {...props} />;

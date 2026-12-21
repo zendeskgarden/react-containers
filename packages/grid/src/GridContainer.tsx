@@ -6,7 +6,6 @@
  */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useGrid } from './useGrid';
 import { IGridContainerProps } from './types';
 
@@ -15,18 +14,3 @@ export const GridContainer: React.FC<IGridContainerProps> = ({
   render = children,
   ...options
 }) => <>{render!(useGrid(options))}</>;
-
-GridContainer.propTypes = {
-  children: PropTypes.func,
-  render: PropTypes.func,
-  rtl: PropTypes.bool,
-  wrap: PropTypes.bool,
-  matrix: PropTypes.any,
-  idPrefix: PropTypes.string,
-  rowIndex: PropTypes.number,
-  colIndex: PropTypes.number,
-  defaultRowIndex: PropTypes.number,
-  defaultColIndex: PropTypes.number,
-  onChange: PropTypes.func,
-  environment: PropTypes.any
-};

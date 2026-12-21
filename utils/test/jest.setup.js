@@ -10,6 +10,19 @@ import '@testing-library/jest-dom';
 import { TextEncoder } from 'util';
 import { configure } from '@testing-library/react';
 
-Object.assign(global, { TextEncoder });
+/* `react-dom/server` (React 19) requires `MessageChannel`, which jsdom omits.
+   Use a timer-based stub so no open handle keeps the test process alive. */
+class MessageChannel {
+  constructor() {
+    this.port1 = { onmessage: null };
+    this.port2 = {
+      postMessage: data => {
+        setTimeout(() => this.port1.onmessage && this.port1.onmessage({ data }), 0);
+      }
+    };
+  }
+}
+
+Object.assign(global, { TextEncoder, MessageChannel });
 
 configure({ testIdAttribute: 'data-test-id' });

@@ -53,9 +53,9 @@ export interface IUseMenuProps<T = HTMLButtonElement, M = HTMLElement> {
    */
   items: MenuItem[];
   /** Provides ref access to the underlying trigger element */
-  triggerRef: RefObject<T>;
+  triggerRef: RefObject<T | null>;
   /** Provides ref access to the underlying menu element */
-  menuRef: RefObject<M>;
+  menuRef: RefObject<M | null>;
   /** Determines right-to-left layout */
   rtl?: boolean;
   /** Prefixes IDs for the menu */

@@ -13,7 +13,7 @@ import debounce from 'lodash.debounce';
 
 export interface IUseScrollRegionProps<RefType = HTMLElement> {
   /** A [ref](https://reactjs.org/docs/refs-and-the-dom.html) pointing to the scroll region's container element */
-  containerRef: React.RefObject<RefType>;
+  containerRef: React.RefObject<RefType | null>;
   /** A value that determines if the scroll region tab index should be recalculated */
   dependency?: any;
 }
