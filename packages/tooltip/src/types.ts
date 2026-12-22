@@ -5,7 +5,7 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import { HTMLProps, RefObject } from 'react';
+import { HTMLProps } from 'react';
 
 export interface IUseTooltipProps<T = HTMLElement> {
   /** Sets delay to the opening and closing of the tooltip */
@@ -19,8 +19,11 @@ export interface IUseTooltipProps<T = HTMLElement> {
   isLabel?: boolean;
   /** Displays the tooltip on initial render */
   isVisible?: boolean;
-  /** Provides ref access to the underlying trigger element */
-  triggerRef: RefObject<T | null>;
+  /**
+   * Provides ref access to the underlying trigger element.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  triggerRef: { readonly current: T | null };
 }
 
 export interface IUseTooltipReturnValue {

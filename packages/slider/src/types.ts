@@ -5,15 +5,18 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import { HTMLProps, ReactNode, RefObject } from 'react';
+import { HTMLProps, ReactNode } from 'react';
 
 export interface IUseSliderProps<T = Element, M = HTMLElement> {
-  /** Provides ref access to the underlying track element */
-  trackRef: RefObject<T | null>;
+  /**
+   * Provides ref access to the underlying track element.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  trackRef: { readonly current: T | null };
   /** Provides ref access to the underlying minimum thumb element */
-  minThumbRef: RefObject<M | null>;
+  minThumbRef: { readonly current: M | null };
   /** Provides ref access to the underlying maximum thumb element */
-  maxThumbRef: RefObject<M | null>;
+  maxThumbRef: { readonly current: M | null };
   /** Determines the starting minimum value for an uncontrolled slider */
   defaultMinValue?: number;
   /** Determines the starting maximum value for an uncontrolled slider */

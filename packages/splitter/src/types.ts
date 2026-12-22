@@ -5,7 +5,7 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import { HTMLProps, ReactNode, RefObject } from 'react';
+import { HTMLProps, ReactNode } from 'react';
 
 export interface IUseSplitterProps<T = HTMLElement> {
   /** Prefixes IDs for the splitter */
@@ -36,8 +36,11 @@ export interface IUseSplitterProps<T = HTMLElement> {
    * @param valueNow The updated position
    */
   onChange?: (valueNow: number) => void;
-  /** Provides ref access to the underlying separator element */
-  separatorRef: RefObject<T | null>;
+  /**
+   * Provides ref access to the underlying separator element.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  separatorRef: { readonly current: T | null };
 }
 
 export interface IUseSplitterReturnValue {

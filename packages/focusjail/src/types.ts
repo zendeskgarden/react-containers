@@ -14,8 +14,11 @@ export interface IUseFocusJailProps<T = Element> {
   restoreFocus?: boolean;
   /** Sets the environment where the focus loop is rendered */
   environment?: Document;
-  /** Provides ref access to the underlying focus loop container element */
-  containerRef: React.RefObject<T | null>;
+  /**
+   * Provides ref access to the underlying focus loop container element.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  containerRef: { readonly current: T | null };
   /** @ignore testing-only */
   focusElem?: (element: HTMLElement) => any;
 }

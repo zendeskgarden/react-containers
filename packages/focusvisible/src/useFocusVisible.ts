@@ -29,8 +29,11 @@ const INPUT_TYPES_WHITE_LIST: Record<string, boolean> = {
 };
 
 export interface IUseFocusVisibleProps<RefType = HTMLElement> {
-  /** A ref pointing to the scope which contains focus visible elements */
-  scope: React.RefObject<RefType | null>;
+  /**
+   * A ref pointing to the scope which contains focus visible elements.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  scope: { readonly current: RefType | null };
   /** A relative document */
   relativeDocument?: any;
   /** A class name applied to the element with `:focus-visible` behavior */

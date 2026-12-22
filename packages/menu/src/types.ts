@@ -5,7 +5,7 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLProps, ReactNode, RefObject } from 'react';
+import { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLProps, ReactNode } from 'react';
 
 export interface ISelectedItem {
   value: string;
@@ -52,10 +52,13 @@ export interface IUseMenuProps<T = HTMLButtonElement, M = HTMLElement> {
    * @param {(IMenuItemBase | IMenuItemSeparator)[]} item.items Groups a list of items
    */
   items: MenuItem[];
-  /** Provides ref access to the underlying trigger element */
-  triggerRef: RefObject<T | null>;
+  /**
+   * Provides ref access to the underlying trigger element.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  triggerRef: { readonly current: T | null };
   /** Provides ref access to the underlying menu element */
-  menuRef: RefObject<M | null>;
+  menuRef: { readonly current: M | null };
   /** Determines right-to-left layout */
   rtl?: boolean;
   /** Prefixes IDs for the menu */

@@ -12,8 +12,11 @@ import { useState, useMemo, useEffect } from 'react';
 import debounce from 'lodash.debounce';
 
 export interface IUseScrollRegionProps<RefType = HTMLElement> {
-  /** A [ref](https://reactjs.org/docs/refs-and-the-dom.html) pointing to the scroll region's container element */
-  containerRef: React.RefObject<RefType | null>;
+  /**
+   * A [ref](https://reactjs.org/docs/refs-and-the-dom.html) pointing to the scroll region's container element.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  containerRef: { readonly current: RefType | null };
   /** A value that determines if the scroll region tab index should be recalculated */
   dependency?: any;
 }
