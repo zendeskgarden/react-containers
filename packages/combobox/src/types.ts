@@ -6,7 +6,7 @@
  */
 
 import { IUseFieldReturnValue } from '@zendeskgarden/container-field';
-import { HTMLProps, ReactNode, RefObject } from 'react';
+import { HTMLProps, ReactNode } from 'react';
 
 export type OptionValue = string;
 
@@ -24,12 +24,15 @@ export interface IOption extends ISelectedOption {
 export interface IUseComboboxProps<T = HTMLElement, L = HTMLElement> {
   /** Prefixes IDs for the combobox */
   idPrefix?: string;
-  /** Provides ref access to the underlying trigger element */
-  triggerRef: RefObject<T | null>;
+  /**
+   * Provides ref access to the underlying trigger element.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  triggerRef: { readonly current: T | null };
   /** Provides ref access to the underlying input element */
-  inputRef: RefObject<HTMLInputElement | null>;
+  inputRef: { readonly current: HTMLInputElement | null };
   /** Provides ref access to the underlying listbox element */
-  listboxRef: RefObject<L | null>;
+  listboxRef: { readonly current: L | null };
   /** Indicates that the combobox provides autocompletion  */
   isAutocomplete?: boolean;
   /** Determines whether multiple option values can be selected */

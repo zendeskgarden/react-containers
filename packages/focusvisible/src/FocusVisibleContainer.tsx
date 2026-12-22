@@ -10,10 +10,13 @@ import React, { useRef } from 'react';
 import { useFocusVisible, IUseFocusVisibleProps } from './useFocusVisible';
 
 export interface IFocusVisibleContainerProps extends Omit<IUseFocusVisibleProps, 'scope'> {
-  /** A render prop function which receives a `ref` */
-  render?: (options: { ref: React.RefObject<HTMLDivElement> }) => React.ReactNode;
+  /**
+   * A render prop function which receives a `ref`.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  render?: (options: { ref: { readonly current: HTMLDivElement | null } }) => React.ReactNode;
   /** A children render prop function which receives a `ref` */
-  children?: (options: { ref: React.RefObject<HTMLDivElement> }) => React.ReactNode;
+  children?: (options: { ref: { readonly current: HTMLDivElement | null } }) => React.ReactNode;
 }
 
 export const FocusVisibleContainer: React.FunctionComponent<IFocusVisibleContainerProps> = ({
@@ -25,7 +28,5 @@ export const FocusVisibleContainer: React.FunctionComponent<IFocusVisibleContain
 
   useFocusVisible({ scope: scopeRef, ...options });
 
-  /* The ref is handed to a `ref` prop, so keep the `RefObject<HTMLDivElement>` shape
-     that both React 18 and React 19 typings accept there. */
-  return <>{render!({ ref: scopeRef as React.RefObject<HTMLDivElement> }) as React.ReactElement}</>;
+  return <>{render!({ ref: scopeRef }) as React.ReactElement}</>;
 };

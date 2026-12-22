@@ -5,13 +5,16 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import { HTMLProps, KeyboardEvent, MouseEvent, ReactNode, RefObject } from 'react';
+import { HTMLProps, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 
 export interface IUseModalProps<T = Element> {
   /** Handles close actions */
   onClose?: (event: KeyboardEvent | MouseEvent) => void;
-  /** Provides ref access to the underlying dialog element */
-  modalRef: RefObject<T | null>;
+  /**
+   * Provides ref access to the underlying dialog element.
+   * Structural so the ref can be forwarded to JSX on React 16 through 19.
+   */
+  modalRef: { readonly current: T | null };
   /** Prefixes IDs for modal elements */
   idPrefix?: string;
   /** Directs keyboard focus to the modal on mount */

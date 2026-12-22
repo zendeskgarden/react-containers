@@ -7,7 +7,6 @@
 
 import {
   ChangeEvent,
-  RefObject,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -652,7 +651,7 @@ export const useCombobox = <
       const inputProps = {
         'data-garden-container-id': 'containers.combobox.input',
         'data-garden-container-version': PACKAGE_VERSION,
-        ref: inputRef as RefObject<HTMLInputElement>,
+        ref: inputRef,
         role: role === null ? undefined : role,
         onChange: _onChange,
         onClick,
