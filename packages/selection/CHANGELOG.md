@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-# [4.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-selection@3.1.5...@zendeskgarden/container-selection@4.0.0) (2026-12-22)
+# [4.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-selection@3.1.5...@zendeskgarden/container-selection@4.0.0) (2026-12-23)
 
 ### Features
 

@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-# [4.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-grid@3.0.21...@zendeskgarden/container-grid@4.0.0) (2026-12-22)
+# [4.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-grid@3.0.21...@zendeskgarden/container-grid@4.0.0) (2026-12-23)
 
 ### Features
 

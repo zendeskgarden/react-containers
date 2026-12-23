@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-# [3.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-focusvisible@2.0.7...@zendeskgarden/container-focusvisible@3.0.0) (2026-12-22)
+# [3.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-focusvisible@2.0.7...@zendeskgarden/container-focusvisible@3.0.0) (2026-12-23)
 
 ### Features
 

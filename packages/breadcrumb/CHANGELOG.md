@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-# [2.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-breadcrumb@1.0.10...@zendeskgarden/container-breadcrumb@2.0.0) (2026-12-22)
+# [2.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-breadcrumb@1.0.10...@zendeskgarden/container-breadcrumb@2.0.0) (2026-12-23)
 
 ### Features
 
