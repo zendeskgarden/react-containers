@@ -1,6 +1,6 @@
 {
   "name": "@zendeskgarden/container-grid",
-  "version": "3.0.21",
+  "version": "4.0.0",
   "description": "Containers relating to Grid in the Garden Design System",
   "license": "Apache-2.0",
   "author": "Zendesk Garden <garden@zendesk.com>",
@@ -21,7 +21,7 @@
   "types": "dist/typings/index.d.ts",
   "dependencies": {
     "@babel/runtime": "^7.8.4",
-    "@zendeskgarden/container-utilities": "^2.0.5"
+    "@zendeskgarden/container-utilities": "^3.0.0"
   },
   "peerDependencies": {
     "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
