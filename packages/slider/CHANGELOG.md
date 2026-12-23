@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-slider@0.1.17...@zendeskgarden/container-slider@1.0.0) (2026-12-23)
+
+### Features
+
+- add React 19 to the `react` and `react-dom` peer dependency ranges ([#751](https://github.com/zendeskgarden/react-containers/pull/751)) ([e9eb3cd](https://github.com/zendeskgarden/react-containers/commit/e9eb3cdc2e4dd3377c8b1426cfa5594a275e4bad))
+- update the TypeScript types for `trackRef`, `minThumbRef` and `maxThumbRef` so you can forward these refs to JSX elements in React 16 through 19 ([#752](https://github.com/zendeskgarden/react-containers/pull/752)) ([46c8ccc](https://github.com/zendeskgarden/react-containers/commit/46c8ccc922b6ae7c7d3f02ab740cbdf1fedec23a))
+
+### BREAKING CHANGES
+
+- Removed `SliderContainer.propTypes` and runtime prop validation. You can remove `prop-types` if you installed it only to satisfy this package’s peer dependency.
+- Removed `SliderContainer.defaultProps`. The default prop values are unchanged.
+
 ## [0.1.17](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-slider@0.1.16...@zendeskgarden/container-slider@0.1.17) (2025-12-15)
 
 **Note:** Version bump only for package @zendeskgarden/container-slider

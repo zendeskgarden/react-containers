@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-grid@3.0.21...@zendeskgarden/container-grid@4.0.0) (2026-12-23)
+
+### Features
+
+- add React 19 to the `react` and `react-dom` peer dependency ranges ([#751](https://github.com/zendeskgarden/react-containers/pull/751)) ([e9eb3cd](https://github.com/zendeskgarden/react-containers/commit/e9eb3cdc2e4dd3377c8b1426cfa5594a275e4bad))
+
+### BREAKING CHANGES
+
+- Removed `GridContainer.propTypes` and runtime prop validation. You can remove `prop-types` if you installed it only to satisfy this package’s peer dependency.
+
 ## [3.0.21](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-grid@3.0.20...@zendeskgarden/container-grid@3.0.21) (2025-12-15)
 
 **Note:** Version bump only for package @zendeskgarden/container-grid
