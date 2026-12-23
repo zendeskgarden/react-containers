@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-focusvisible@2.0.7...@zendeskgarden/container-focusvisible@3.0.0) (2026-12-22)
+
+### Features
+
+- add React 19 to the `react` and `react-dom` peer dependency ranges ([#751](https://github.com/zendeskgarden/react-containers/pull/751)) ([e9eb3cd](https://github.com/zendeskgarden/react-containers/commit/e9eb3cdc2e4dd3377c8b1426cfa5594a275e4bad))
+- update the TypeScript types for `scope` and the ref passed to `FocusVisibleContainer` render callbacks so you can forward these refs to JSX elements in React 16 through 19 ([#752](https://github.com/zendeskgarden/react-containers/pull/752)) ([46c8ccc](https://github.com/zendeskgarden/react-containers/commit/46c8ccc922b6ae7c7d3f02ab740cbdf1fedec23a))
+
+### BREAKING CHANGES
+
+- Removed `FocusVisibleContainer.propTypes` and runtime prop validation. You can remove `prop-types` if you installed it only to satisfy this package’s peer dependency.
+- Removed `FocusVisibleContainer.defaultProps`. The default prop values are unchanged.
+- If you annotate the `render` or `children` callback, allow `ref.current` to be `null` or let TypeScript infer the ref type.
+
 ## [2.0.7](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-focusvisible@2.0.6...@zendeskgarden/container-focusvisible@2.0.7) (2025-04-08)
 
 **Note:** Version bump only for package @zendeskgarden/container-focusvisible

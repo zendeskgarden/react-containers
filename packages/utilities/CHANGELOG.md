@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-utilities@2.0.5...@zendeskgarden/container-utilities@3.0.0) (2026-12-22)
+
+### Features
+
+- add React 19 to the `react` and `react-dom` peer dependency ranges ([#751](https://github.com/zendeskgarden/react-containers/pull/751)) ([e9eb3cd](https://github.com/zendeskgarden/react-containers/commit/e9eb3cdc2e4dd3377c8b1426cfa5594a275e4bad))
+
+**Note:** This package follows the major release of the other containers. Its public API is unchanged.
+
 ## [2.0.5](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-utilities@2.0.4...@zendeskgarden/container-utilities@2.0.5) (2025-12-15)
 
 **Note:** Version bump only for package @zendeskgarden/container-utilities

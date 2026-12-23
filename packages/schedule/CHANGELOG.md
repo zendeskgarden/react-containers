@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-schedule@2.0.12...@zendeskgarden/container-schedule@3.0.0) (2026-12-22)
+
+### Features
+
+- add React 19 to the `react` and `react-dom` peer dependency ranges ([#751](https://github.com/zendeskgarden/react-containers/pull/751)) ([e9eb3cd](https://github.com/zendeskgarden/react-containers/commit/e9eb3cdc2e4dd3377c8b1426cfa5594a275e4bad))
+
+### BREAKING CHANGES
+
+- Removed `ScheduleContainer.propTypes` and runtime prop validation. You can remove `prop-types` if you installed it only to satisfy this package’s peer dependency.
+- Removed `ScheduleContainer.defaultProps`. The default prop values are unchanged.
+
 ## [2.0.12](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-schedule@2.0.11...@zendeskgarden/container-schedule@2.0.12) (2024-08-23)
 
 ### Bug Fixes

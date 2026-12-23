@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-splitter@2.0.23...@zendeskgarden/container-splitter@3.0.0) (2026-12-22)
+
+### Features
+
+- add React 19 to the `react` and `react-dom` peer dependency ranges ([#751](https://github.com/zendeskgarden/react-containers/pull/751)) ([e9eb3cd](https://github.com/zendeskgarden/react-containers/commit/e9eb3cdc2e4dd3377c8b1426cfa5594a275e4bad))
+- update the TypeScript types for `separatorRef` so you can forward the ref to JSX elements in React 16 through 19 ([#752](https://github.com/zendeskgarden/react-containers/pull/752)) ([46c8ccc](https://github.com/zendeskgarden/react-containers/commit/46c8ccc922b6ae7c7d3f02ab740cbdf1fedec23a))
+
+### BREAKING CHANGES
+
+- Removed `SplitterContainer.propTypes` and runtime prop validation. You can remove `prop-types` if you installed it only to satisfy this package’s peer dependency.
+- Removed `SplitterContainer.defaultProps`. The default prop values are unchanged.
+
 ## [2.0.23](https://github.com/zendeskgarden/react-containers/compare/@zendeskgarden/container-splitter@2.0.22...@zendeskgarden/container-splitter@2.0.23) (2025-12-15)
 
 **Note:** Version bump only for package @zendeskgarden/container-splitter
